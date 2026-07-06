@@ -1,0 +1,94 @@
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rehman's Tool Search Engine</title>
+    <style>
+        :root {
+            --bg-color: #040711;
+            --card-bg: #0c1125;
+            --text-color: #cbd5e1;
+            --hacker-green: #00ff66;
+            --cyan-blue: #00d2ff;
+            --border-color: #1e293b;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+        }
+        .container { max-width: 950px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--hacker-green);
+            margin-bottom: 25px;
+        }
+        h1 { color: var(--hacker-green); margin: 0; font-size: 1.8rem; letter-spacing: 1px; }
+        .search-container { margin-bottom: 30px; text-align: center; }
+        .search-box {
+            width: 100%; max-width: 600px; padding: 12px 20px; background-color: #02040a;
+            border: 2px solid var(--cyan-blue); color: #fff; font-size: 1rem;
+            border-radius: 30px; font-family: inherit; outline: none;
+        }
+        .search-box:focus { border-color: var(--hacker-green); }
+        .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media(min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }
+        .card { background-color: var(--card-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .card h2 { color: var(--cyan-blue); font-size: 1.3rem; margin-top: 0; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+        .tag { background: #1e293b; color: var(--hacker-green); font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 10px; }
+        .cmd-box { background-color: #020408; padding: 8px; border-radius: 4px; color: #ff3366; font-size: 0.85rem; overflow-x: auto; border-left: 3px solid var(--hacker-green); margin-top: 10px; }
+        p { margin: 8px 0; font-size: 0.9rem; line-height: 1.4; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>REHMAN_TOOL_SEARCH_ENGINE_v5</h1>
+        <p style="color: #64748b; margin: 5px 0 0 0;">Type 'scanning', 'password', etc. to filter tools</p>
+    </header>
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-box" onkeyup="searchTools()" placeholder="Yahan search karein (e.g., scanning, password, web)...">
+    </div>
+    <div class="grid" id="toolsGrid">
+        <div class="card" data-keywords="nmap network scanning ports reconnaissance discovery">
+            <h2>1. Nmap</h2>
+            <span class="tag">Category: Network Scanning</span>
+            <p><strong>Kya Kaam Karta Hai:</strong> Network par open ports aur active devices ka pata lagane ke liye use hota hai.</p>
+            <div class="cmd-box">pkg install nmap -y</div>
+        </div>
+        <div class="card" data-keywords="sqlmap database vulnerability sql injection web">
+            <h2>2. SQLMap</h2>
+            <span class="tag">Category: Web Vulnerability</span>
+            <p><strong>Kya Kaam Karta Hai:</strong> Website databases mein SQL Injection kamzoriyon ko scan karne ka tool hai.</p>
+            <div class="cmd-box">git clone https://github.com/sqlmapproject/sqlmap.git</div>
+        </div>
+        <div class="card" data-keywords="hydra brute force password hacking login ssh ftp">
+            <h2>3. Hydra</h2>
+            <span class="tag">Category: Brute Force / Password</span>
+            <p><strong>Kya Kaam Karta Hai:</strong> Alag-alag services (SSH, FTP) par password brute-force testing ke liye use hota hai.</p>
+            <div class="cmd-box">pkg install hydra -y</div>
+        </div>
+    </div>
+</div>
+<script>
+    function searchTools() {
+        const input = document.getElementById('searchInput').value.toLowerCase();
+        const cards = document.getElementsByClassName('card');
+        for (let i = 0; i < cards.length; i++) {
+            const keywords = cards[i].getAttribute('data-keywords').toLowerCase();
+            const toolName = cards[i].getElementsByTagName('h2')[0].innerText.toLowerCase();
+            if (keywords.includes(input) || toolName.includes(input)) {
+                cards[i].style.display = "";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+</script>
+</body>
+</html>
